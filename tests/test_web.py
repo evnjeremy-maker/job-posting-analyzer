@@ -423,9 +423,9 @@ def test_overlapping_analysis_is_rejected_without_second_request(app, monkeypatc
 
 def test_static_frontend_is_served_without_exposing_repo(app):
     assert "Fictional workspace" in request(app, "GET", "/").text
-    assert request(app, "GET", "/AGENTS.md").status_code == 404
+    assert request(app, "GET", "/pyproject.toml").status_code == 404
     assert request(app, "GET", "/api/not-a-route").status_code == 404
-    assert request(app, "GET", "/%2e%2e/AGENTS.md").status_code == 404
+    assert request(app, "GET", "/%2e%2e/pyproject.toml").status_code == 404
     assert request(app, "GET", "/bad%00path").status_code == 404
 
 
