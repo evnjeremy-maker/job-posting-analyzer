@@ -1,6 +1,6 @@
 # AI Job Posting Analyzer
 
-Python application with a terminal interface and a localhost browser workspace that extracts evidence-backed job requirements and optionally compares a self-reported profile. It organizes evidence; it does not predict hiring outcomes. Extraction and profile comparison were verified against Gemini on fictional inputs; measured limitations are documented below.
+A Python app for reading job ads in the terminal or browser. It uses Gemini to extract requirements and attaches exact quotes so you can check each result against the ad. You can paste text, import a text file, or transcribe a job poster. An optional profile comparison shows which qualifications your profile supports.
 
 ## Bootstrap
 
@@ -19,13 +19,11 @@ Run these commands from the cloned repository. Few-shot prompts and evaluation r
 
 The verification command runs Ruff and offline pytest tests. It requires no API key and makes no Gemini requests. Windows and Linux GitHub CI checks passed for the live-verified implementation: [observed workflow run](https://github.com/evnjeremy-maker/job-posting-analyzer/actions/runs/43734746690).
 
-## Current state
-
-The application, fictional demonstration, validation, and offline evaluation are implemented. See [progress](docs/progress.md), [verification](docs/verification.md), [architecture](docs/architecture.md), and [development log](docs/development-log.md) for actual checks and outstanding work. Native hook execution was verified separately; hooks do not establish model accuracy.
+See the [architecture](docs/architecture.md) for the request flow and the [verification record](docs/verification.md) for test results and model limitations.
 
 ## Localhost browser workspace
 
-The browser interface follows Jeremy's portfolio typography and editorial layout. It supports job text/import, an optional profile form or JSON import, evidence disclosures, required/preferred comparison counts, and JSON download. The existing CLI remains available.
+In the browser, open a source quote beside its requirement, compare required and preferred qualifications separately, or download the full report as JSON.
 
 After the Python bootstrap above, use Node.js 22.22.2+ in the 22 release line, 24.15.0+ in the 24 release line, or 26+, and run from the repository root:
 
@@ -77,7 +75,7 @@ These commands use the installed module, avoiding PATH/activation requirements:
 
 The console alias `job-analyzer` is available after installation. `analyze` and `evaluate --live` contact Gemini; `demo`, help, tests, and `evaluate --offline` do not. Create the desired output parent directory beforehand. JSON output never overwrites an existing report unless `--overwrite` is supplied. Input files must never be used as output destinations.
 
-Files must be UTF-8, nonblank advertisements of at most 64 KiB, and optional JSON profiles of at most 64 KiB. Profile fields are `education`, `skills`, `projects`, `experience`, `preferences`, `explicitly_missing` (lists of self-reported strings), and `portfolio` (string or null). See the fictional profile for a complete example. The default `python` on Jeremy's machine is an older installation; use the existing `.venv` interpreter locally. Other users should install Python 3.12 before creating the environment.
+Files must be UTF-8, nonblank advertisements of at most 64 KiB, and optional JSON profiles of at most 64 KiB. Profile fields are `education`, `skills`, `projects`, `experience`, `preferences`, `explicitly_missing` (lists of self-reported strings), and `portfolio` (string or null). See the fictional profile for a complete example.
 
 ## Evidence and comparison
 
@@ -89,7 +87,7 @@ Schema and quote checks establish structure and source presence, not correct int
 
 ## Evaluation
 
-Nine fictional labeled cases are split into three development examples, three validation cases, and three holdout cases. Only development examples enter the few-shot prompt. Labels were authored by one AI agent and checked against source by another; they are not human-validated.
+Nine fictional labeled cases are split into three development examples, three validation cases, and three holdout cases. Only development examples enter the few-shot prompt. The reference labels were generated and reviewed with AI. Human validation is still pending.
 
 Offline evaluation replays expected fixtures for both prompt variants and explicitly sets `model_accuracy_measured` false. It proves the scoring pipeline, not real model quality. Live evaluation uses the same model/settings/cases for each variant and includes failures in the results. Normalized exact labels are used for scoring; valid paraphrases may count as errors. Durations and token counts are recorded when available, and unavailable usage remains null. No financial costs or performance improvements are invented.
 
@@ -99,12 +97,12 @@ The saved live profile example also marks Python basics as matched where the pro
 
 Exit codes: 0 success, 2 arguments/input/configuration, 3 provider failure, 4 invalid response/evidence, 5 output-write failure.
 
-## AI assistance
-
-Codex wrote implementation and tests with separate worker ownership and independent agent review. Jeremy supplied the brief, scope, approvals, and safety constraints. No human code or label review is claimed. The reusable `.agents/skills/add-extraction-field/SKILL.md` was actually used to add working-hours evidence; see the development log. A public repository without a LICENSE file was requested; none is included.
-
 ## API setup
 
-Create a Gemini key in a Free-tier project with no billing at [Google AI Studio](https://aistudio.google.com/apikey). In Windows user environment variables, set `GEMINI_API_KEY` and restart the process that runs Codex. Never paste the key into chat or commit it. An explicit Free-tier confirmation is required before development live requests. Development spending is US$0; no paid fallback is authorized.
+Create a Gemini key in a Free-tier project with no billing at [Google AI Studio](https://aistudio.google.com/apikey). Set `GEMINI_API_KEY` in your environment, then open a new terminal before starting the app. Keep the key out of Git.
 
 The selected model is `gemini-3.1-flash-lite`. One account's successful live checks do not guarantee availability or quota for another account. Free-tier content may be used to improve Google's products; development sends fictional advertisements/profiles only. See [Google's terms](https://aistudio.google.com/docs/terms).
+
+## Project credit
+
+Jeremy Evan defined the brief, scope, and constraints. Codex wrote the implementation and tests.

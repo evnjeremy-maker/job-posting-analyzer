@@ -8,8 +8,6 @@ __pycache__/
 .env
 .env.*
 .secrets/
-.codex/hooks.json
-.codex/hook-events.jsonl
 reports/
 dist/
 build/
